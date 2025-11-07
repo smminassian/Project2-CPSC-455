@@ -45,24 +45,24 @@ def register():
     if request.method == 'POST':
         data = request.form  # using form data
         username = data.get('username')
-        # TODO: Write a line to take the password from the password field
+        password = data.get('password')  
 
         if users_collection.find_one({"username": username}):
-            # TODO: Write a message in the following line to show some message 
-            # to the user that user already exists
-            return jsonify({'message': 'TODO: write your message'}), 400
+            return jsonify({"Sorry user already exists "}), 400
 
         # TODO: Use your password variable in the following line 
         # inside the generate_password_hash function
-        hashed_password = bcrypt.generate_password_hash().decode('utf-8')
+        hashed_password = bcrypt.generate_password_hash(password).decode('utf-8')
         user = {"username": username, "password_hash": hashed_password}
         # TODO: use your users_collection variable (defined earlier) to 
         # call insert_one function to insert the info of user variable.
 
-        # Redirect to the login page after successful registration
+        users_collection.insert_one(user)
+
+       # Redirect to the login page after successful registration
         # TODO: Call the login_page function in the following return
         # statement. Use the definition (login_page) to call the login page.
-        return redirect(url_for('TODO: call login_page'))
+        return redirect(url_for('login_page'))
 
     # Render the registration form for GET requests
     return render_template('register.html')
@@ -71,6 +71,8 @@ def register():
 def login_page():
     if request.method == 'POST':
         data = request.form
+        username = data.get('username')
+        password = data.get('password')
         # TODO: Define two variables named username and password, and
         # assign the values using data variable. You need to write 
         # similar lines like the register function.
@@ -81,12 +83,12 @@ def login_page():
         # is correct, it will execute the lines inside the if condition. 
         # You need to put your password and username variable in the following part.
         # TODO *a: put your password variable after comma in the following line 
-        if user and bcrypt.check_password_hash(user['password_hash'], ):
+        if user and bcrypt.check_password_hash(user['password_hash'], password ):
             session.permanent = True  
             # TODO *b: put your username variable in the following line
-            session['username'] = 
-            TODO: redirect to your secret page after login
-            return redirect(url_for('TOD: call secret to call the secret page'))
+            session['username'] = username
+            #TODO: redirect to your secret page after login
+            return redirect(url_for('secret'))
 
         return jsonify({'success': False, 'message': 'Invalid credentials'}), 401
 
