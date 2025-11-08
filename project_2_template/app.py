@@ -13,7 +13,7 @@ bcrypt = Bcrypt(app)
 # Set a secret key for session management
 app.secret_key = os.urandom(24)  # Generate a random secret key
 
-app.permanent_session_lifetime = timedelta(minutes=1)  # Set session lifetime to 1 minutes
+app.permanent_session_lifetime = timedelta(minutes=5)  # Set session lifetime to 5 minutes
 
 # Connection to MongoDB database
 client = MongoClient("mongodb://localhost:27017/")
@@ -103,4 +103,4 @@ def logout():
 
 if __name__ == '__main__':
     # Run HTTP and HTTPS servers in parallel using threading
-    socketio.run(app, host='127.0.0.1', port=3009)
+    socketio.run(app, host='127.0.0.1', port=3009, debug=True)
